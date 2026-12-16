@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import {
-  ArrowDownRight, ArrowRight, ArrowUpRight, BarChart3, Check,
+  ArrowDownRight, ArrowRight, ArrowUpRight, BarChart3, Check, ExternalLink, FileBarChart, FolderKanban, LockKeyhole,
   ChevronDown, CircleDot, Clock3, Compass, Gauge, Layers3,
   Menu, ShieldCheck, Sparkles, Target, Users, X, Zap
 } from 'lucide-react'
@@ -13,6 +13,29 @@ const capabilities = [
   { icon: Target, title: 'Risk & issue management', text: 'Identify delivery risks early, make ownership visible and support timely action.' },
   { icon: BarChart3, title: 'Financial oversight', text: 'Track budgets, forecasts and project performance with greater transparency.' },
   { icon: Layers3, title: 'Delivery excellence', text: 'Create consistency across teams while helping each project move forward.' },
+]
+
+const reports = [
+  {
+    department: 'PMO',
+    departmentName: 'Project Management Office',
+    title: 'Project Performance Dashboard',
+    description: 'A consolidated view of project performance, delivery progress and key programme indicators.',
+    category: 'Project Performance',
+    url: 'https://app.powerbi.com/links/_JsalqQxOe?ctid=e83d39e6-f19d-49ca-8261-07ae0659a01c&pbi_source=linkShare',
+    icon: FolderKanban,
+    accent: 'red',
+  },
+  {
+    department: 'RMG',
+    departmentName: 'Resource Management Group',
+    title: 'Regular Utilization Dashboard Report',
+    description: 'Explore resource utilization and workforce allocation through the regular utilization reporting view.',
+    category: 'Resource Utilization',
+    url: 'https://app.powerbi.com/links/lRXx384n6J?ctid=e83d39e6-f19d-49ca-8261-07ae0659a01c&pbi_source=linkShare',
+    icon: BarChart3,
+    accent: 'dark',
+  },
 ]
 
 const stages = [
@@ -53,7 +76,7 @@ function App() {
             <a href="#about" onClick={closeMenu}>About PMO</a>
             <a href="#capabilities" onClick={closeMenu}>What we do</a>
             <a href="#lifecycle" onClick={closeMenu}>Our approach</a>
-            <a href="#insights" onClick={closeMenu}>Insights</a>
+            <a href="#insights" onClick={closeMenu}>Insights</a>\n            <a href="#reports" onClick={closeMenu}>Report Centre</a>
             <a className="nav-cta" href="#contact" onClick={closeMenu}>Connect with us <ArrowUpRight size={15} /></a>
           </nav>
         </div>
@@ -191,6 +214,55 @@ function App() {
           </div>
         </section>
 
+        <section className="reports-section section-pad" id="reports">
+          <div className="container">
+            <div className="section-heading reports-heading">
+              <div>
+                <div className="eyebrow"><span /> DELIVERY INTELLIGENCE</div>
+                <h2>One place for your<br /><em>Power BI reports.</em></h2>
+              </div>
+              <p>Access department-wise reporting through a simple, organised report directory. Select a report to open it securely in Power BI.</p>
+            </div>
+
+            <div className="reports-intro">
+              <div className="reports-intro-icon"><FileBarChart size={22} /></div>
+              <div>
+                <strong>Explore the Report Centre</strong>
+                <span>Choose a department and open the relevant dashboard in Power BI.</span>
+              </div>
+              <span className="reports-secure"><LockKeyhole size={14} /> Power BI access required</span>
+            </div>
+
+            <div className="department-grid">
+              {reports.map((report) => {
+                const Icon = report.icon
+                return (
+                  <article className={`department-card department-${report.accent}`} key={report.department}>
+                    <div className="department-top">
+                      <span className="department-code">{report.department}</span>
+                      <span className="department-icon"><Icon size={21} /></span>
+                    </div>
+                    <div className="department-label">DEPARTMENT</div>
+                    <h3>{report.departmentName}</h3>
+                    <div className="report-card">
+                      <div className="report-card-meta"><span>AVAILABLE REPORT</span><span className="report-status"><i /> LINK ACTIVE</span></div>
+                      <h4>{report.title}</h4>
+                      <p>{report.description}</p>
+                      <div className="report-card-bottom">
+                        <span className="report-category">{report.category}</span>
+                        <a href={report.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${report.title} in Power BI`}>
+                          Open Report <ExternalLink size={15} />
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                )
+              })}
+            </div>
+            <p className="reports-footnote"><LockKeyhole size={13} /> Reports open in Power BI. You must sign in with an authorised account and have the required report permissions and licence.</p>
+          </div>
+        </section>
+
         <section className="faq-section">
           <div className="container faq-layout">
             <div><div className="eyebrow"><span /> A FEW QUICK ANSWERS</div><h2>What does a<br /><em>PMO bring?</em></h2><p>More than project administration. A strong PMO helps create the conditions for better delivery.</p></div>
@@ -221,7 +293,7 @@ function App() {
       <footer className="footer">
         <div className="container footer-main">
           <div className="footer-brand"><img src="/invenio-logo.png" alt="Invenio" /><p>Project Management Office</p><span>Clarity that moves delivery forward.</span></div>
-          <div className="footer-links"><b>EXPLORE</b><a href="#about">About PMO</a><a href="#capabilities">What we do</a><a href="#lifecycle">Our approach</a><a href="#insights">Insights</a></div>
+          <div className="footer-links"><b>EXPLORE</b><a href="#about">About PMO</a><a href="#capabilities">What we do</a><a href="#lifecycle">Our approach</a><a href="#insights">Insights</a><a href="#reports">Power BI Report Centre</a></div>
           <div className="footer-links"><b>QUICK LINKS</b><a href="#home">Back to top ↑</a><a href="#contact">Contact</a><a href="#capabilities">Capabilities</a></div>
           <div className="footer-note"><span className="footer-mark">PMO<span>.</span></span><p>A concept homepage for internal demonstration. Content, figures and visuals are illustrative.</p></div>
         </div>
